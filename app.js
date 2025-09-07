@@ -95,7 +95,7 @@ const DATA = {
             "Banco BNC (Euros €) / 0191-0127-44-2400000188",
             "Amerant Bank / 1000725206"
         ],
-        razon: "Sociedad Civil Universidad José Abtonio Páez",
+        razon: "Sociedad Civil Universidad José Antonio Páez",
         rif: "J-30400858-9",
         telefono: "0241-8720260"
     },
