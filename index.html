@@ -1,39 +1,36 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chatbot Inscripciones – Demo</title>
-    <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot UJAP</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- FontAwesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Botón flotante -->
-    <button class="launcher" id="launcher" aria-label="Abrir chat">
-        <svg viewBox="0 0 24 24">
-            <path d="M2 3h20v14H7l-5 4V3z"/>
-        </svg>
-    </button>
-    <!-- Panel del chat -->
-    <section class="panel" id="panel" aria-live="polite">
-        <div class="header">
-            <div class="avatar">AI</div>
-            <div>
-                <div class="title">Asistente de Inscripciones</div>
-                <div class="subtitle">Proyecto académico • Demo</div>
-            </div>
-            <div style="margin-left:auto">
-                <button class="chip" id="clearBtn">Limpiar</button>
-            </div>
-        </div>
-        <div class="messages" id="messages"></div>
-        <div class="inputbar">
-            <input id="input" placeholder="Escribe tu pregunta... (ej. documentos necesarios)" />
-            <button class="btn" id="send">Enviar</button>
-        </div>
-        <div class="footer-note">
-            Consejo: escribe <code>/menu</code> o usa los botones de sugerencia.
-        </div>
-    </section>
-    <script src="app.js"></script>
+
+  <!-- Logo centrado -->
+  <div id="logo-container">
+    <img src="logo_ujap.png" alt="Universidad José Antonio Páez" id="logo-ujap">
+  </div>
+
+  <!-- Botón flotante -->
+  <div id="launcher"></div>
+
+  <!-- Panel del Chat -->
+  <div id="panel">
+    <header>
+      <span>Asistente de Inscripciones - UJAP</span>
+    </header>
+    <div id="messages"></div>
+    <footer>
+      <input id="input" placeholder="Escribe tu mensaje..." />
+      <button id="send"><i class="fas fa-paper-plane"></i></button>
+      <button id="clearBtn"><i class="fas fa-trash"></i></button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>

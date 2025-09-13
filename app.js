@@ -1,396 +1,379 @@
 /***********************
+ * app.js - Chatbot UJAP (completo)
+ ***********************/
+
+/***********************
  * 1) DATOS Reales
  ***********************/
 const DATA = {
-    periodos: {
-        principal: { apertura: "1 de septiembre", cierre: "30 de septiembre" },
-        extraordinario: { apertura: "10 de octubre", cierre: "20 de octubre" }
+  periodoLabel: "2025-3CR",
+  periodos: {
+    // (info general por si la necesitas)
+    principal: { apertura: "1 de septiembre", cierre: "30 de septiembre" },
+  },
+  inscripciones: {
+    semestre: "2025-3CR",
+    estudiantesNuevos: {
+      solicitudIngresoDirecto: { inicio: "09/06/2025", fin: "10/10/2025" },
+      inscripciones: { inicio: "08/09/2025", fin: "19/09/2025" }
     },
-    facultades: [
-        {
-            nombre: "Facultad de Ingeniería",
-            programas: [
-                "Ingeniería en Computación",
-                "Ingeniería Electrónica",
-                "Ingeniería Industrial",
-                "Ingeniería de Telecomunicaciones",
-                "Ingeniería Civil",
-                "Ingeniería Mecánica",
-                "Arquitectura"
-            ]
-        },
-        {
-            nombre: "Facultad de CS. Jurídicas y Políticas",
-            programas: ["Derecho"]
-        },
-        {
-            nombre: "Facultad de CS. de la Salud",
-            programas: ["Odontología"]
-        },
-        {
-            nombre: "Facultad de CS. Sociales",
-            programas: [
-                "Administración de Empresas",
-                "Contaduría Pública",
-                "Relaciones Industriales",
-                "Mercadeo",
-                "Administración Pública"
-            ]
-        },
-        {
-            nombre: "Facultad de Ciencias de la Educación",
-            programas: [
-                "Educ. Preescolar",
-                "Educ. Integral",
-                "Educ. Informática"
-            ]
-        }
-    ],
-    programas: [
-        { nombre: "Ingeniería en Computación" },
-        { nombre: "Ingeniería Electrónica" },
-        { nombre: "Ingeniería Industrial" },
-        { nombre: "Ingeniería de Telecomunicaciones" },
-        { nombre: "Ingeniería Civil" },
-        { nombre: "Ingeniería Mecánica" },
-        { nombre: "Arquitectura" },
-        { nombre: "Derecho" },
-        { nombre: "Odontología" },
-        { nombre: "Administración de Empresas" },
-        { nombre: "Contaduría Pública" },
-        { nombre: "Relaciones Industriales" },
-        { nombre: "Mercadeo" },
-        { nombre: "Administración Pública" },
-        { nombre: "Educ. Preescolar" },
-        { nombre: "Educ. Integral" },
-        { nombre: "Educ. Informática" }
-    ],
-    documentos: [
-        "Dos (02) fotos tamaño carnet",
-        "Dos (02) fotocopias de la cédula de identidad (ampliadas al 150%, blanco y negro, centradas)",
-        "Copia tamaño carta de las notas certificadas de bachillerato con vista al original (Bachilleres hasta 1999 formato nuevo). Timbre fiscal (5 UCD)",
-        "Fondo negro y copia tamaño carta del título de bachiller (con vista al original). Timbre fiscal (5 UCD)",
-        "Certificado de participación de la OPSU (imprimir desde www.opsu.gob.ve)",
-        "Copia tamaño carta de la partida de nacimiento",
-        "Copia del Certificado de Salud (solo Odontología)",
-        "📍 Estos documentos deben consignarse en la oficina de Control de Estudios (Edif. 1, piso 1) en un sobre membretado disponible en el centro de copiado de la Universidad"
-    ],
-    pagos: {
-        metodos: [
-            "Punto de Venta (débito y crédito)",
-            "Transferencias o depósitos en Bs.",
-            "Depósitos en divisas",
-            "Zelle",
-            "Pago web (BNC a BNC)"
-        ],
-        cuentas: [
-            "Banco Venezuela / 0102-0114-48-0001031353",
-            "Banco Provincial / 0108-0082-08-0100003985",
-            "Banco Banesco / 0134-0025-34-0251066811",
-            "Banco 100% Banco / 0156-0012-81-0000186395",
-            "Banco Bancamiga / 0172-0204-98-2045696677",
-            "Bancamiga (Dólares $) / 0172-0204-96-2045715956",
-            "Banco BNC / 0191-0085-50-2185-041363",
-            "Banco BNC (Dólares $) / 0191-0127-43-2300010599",
-            "Banco BNC (Euros €) / 0191-0127-44-2400000188",
-            "Amerant Bank / 1000725206"
-        ],
-        razon: "Sociedad Civil Universidad José Antonio Páez",
-        rif: "J-30400858-9",
-        telefono: "0241-8720260"
+    estudiantesRegulares: {
+      inscripciones: { inicio: "22/09/2025", fin: "10/10/2025" }
     },
-    contacto: {
-        telefonos: ["0241-8720269", "0241-8714240"],
-        whatsapp: "0412-9713641",
-        correos: ["admision@ujap.edu.ve", "admision.ujap@gmail.com", "info@ujap.edu.ve"],
-        costos: {
-            ingreso: "admision.ujap@gmail.com",
-            pagos: "info.admon@ujap.edu.ve",
-            tramites: "tramites.ujap@gmail.com"
-        }
+    inicioClases: "29/09/2025"
+  },
+  facultades: [
+    {
+      nombre: "Facultad de Ingeniería",
+      programas: [
+        "Ingeniería en Computación",
+        "Ingeniería Electrónica",
+        "Ingeniería Industrial",
+        "Ingeniería de Telecomunicaciones",
+        "Ingeniería Civil",
+        "Ingeniería Mecánica",
+        "Arquitectura"
+      ]
+    },
+    { nombre: "Facultad de CS. Jurídicas y Políticas", programas: ["Derecho"] },
+    { nombre: "Facultad de CS. de la Salud", programas: ["Odontología"] },
+    {
+      nombre: "Facultad de CS. Sociales",
+      programas: [
+        "Administración de Empresas",
+        "Contaduría Pública",
+        "Relaciones Industriales",
+        "Mercadeo",
+        "Administración Pública"
+      ]
+    },
+    {
+      nombre: "Facultad de Ciencias de la Educación",
+      programas: ["Educ. Preescolar", "Educ. Integral", "Educ. Informática"]
     }
+  ],
+  documentos: [
+    "Dos (02) fotos tamaño carnet",
+    "Dos (02) fotocopias de la cédula de identidad (ampliadas al 150%, blanco y negro, centradas)",
+    "Copia tamaño carta de las notas certificadas de bachillerato con vista al original (Bachilleres hasta 1999 formato nuevo). Timbre fiscal (5 UCD)",
+    "Fondo negro y copia tamaño carta del título de bachiller (con vista al original). Timbre fiscal (5 UCD)",
+    "Certificado de participación de la OPSU (imprimir desde www.opsu.gob.ve)",
+    "Copia tamaño carta de la partida de nacimiento",
+    "Copia del Certificado de Salud (solo Odontología)",
+    "📍 Estos documentos deben consignarse en la oficina de Control de Estudios (Edif. 1, piso 1) en un sobre membretado disponible en el centro de copiado de la Universidad"
+  ],
+  pagos: {
+    metodos: [
+      "Punto de Venta (débito y crédito)",
+      "Transferencias o depósitos en Bs.",
+      "Depósitos en divisas",
+      "Zelle",
+      "Pago web (BNC a BNC)"
+    ],
+    cuentas: [
+      "Banco Venezuela / 0102-0114-48-0001031353",
+      "Banco Provincial / 0108-0082-08-0100003985",
+      "Banco Banesco / 0134-0025-34-0251066811",
+      "Banco 100% Banco / 0156-0012-81-0000186395",
+      "Banco Bancamiga / 0172-0204-98-2045696677",
+      "Bancamiga (Dólares $) / 0172-0204-96-2045715956",
+      "Banco BNC / 0191-0085-50-2185-041363",
+      "Banco BNC (Dólares $) / 0191-0127-43-2300010599",
+      "Banco BNC (Euros €) / 0191-0127-44-2400000188",
+      "Amerant Bank / 1000725206"
+    ],
+    razon: "Sociedad Civil Universidad José Antonio Páez",
+    rif: "J-30400858-9",
+    telefono: "0241-8720260"
+  },
+  contacto: {
+    telefonos: ["0241-8720269", "0241-8714240"],
+    whatsapp: "0412-9713641",
+    correos: ["admision@ujap.edu.ve", "admision.ujap@gmail.com", "info@ujap.edu.ve"],
+    costos: {
+      ingreso: "admision.ujap@gmail.com",
+      pagos: "info.admon@ujap.edu.ve",
+      tramites: "tramites.ujap@gmail.com"
+    }
+  }
 };
 
 /***********************
- * 2) INTENCIONES
+ * 2) INTENCIONES (palabras clave)
  ***********************/
 const INTENTS = [
-    { tag: "fechas", keys: ["fechas", "apertura", "cierre", "inscripciones", "plazo"], handler: replyFechas, suggestions: ["Programas", "Programas por facultad", "Contacto"] },
-    { tag: "programas", keys: ["carreras", "programas", "oferta", "que puedo estudiar", "pregrado"], handler: replyProgramas, suggestions: ["Programas por facultad", "Fechas", "Contacto"] },
-    { tag: "programas_facultad", keys: ["facultad", "ingenieria", "juridicas", "salud", "sociales", "educacion"], handler: replyProgramasPorFacultad, suggestions: ["Documentos", "Pagos", "Contacto"] },
-    { tag: "documentos", keys: ["documentos", "papeles", "inscripcion", "entregar", "consignar"], handler: replyDocumentos, suggestions: ["Pagos", "Contacto"] },
-    { tag: "pagos", keys: ["pago", "pagos", "deposito", "transferencia", "zelle", "banco", "cuenta", "metodos de pago"], handler: replyPagos, suggestions: ["Fechas", "Documentos", "Contacto"] },
-    { tag: "costos", keys: ["costo", "costos", "precio", "valor", "matricula", "matrícula", "cuanto vale", "pago semestre"], handler: replyCostos, suggestions: ["Pagos", "Documentos", "Contacto"] },
-    { tag: "contacto", keys: ["contacto", "correo", "telefono", "direccion", "horario", "oficina"], handler: replyContacto, suggestions: ["Fechas", "Programas", "Pagos"] },
-    { tag: "ayuda", keys: ["/menu", "/ayuda", "ayuda", "opciones"], handler: showMenu, suggestions: ["Fechas", "Programas", "Programas por facultad", "Documentos", "Pagos", "Contacto"] }
+  { tag: "inscripciones", keys: ["inscrip", "inscripciones", "semestre", "2025", "2025-3cr", "inicio de clases"], handler: replyInscripciones, suggestions: ["Fechas de inscripción", "Contacto", "Programas"] },
+  { tag: "programas", keys: ["carrera", "carreras", "programa", "programas", "pregrado"], handler: replyProgramas, suggestions: ["Programas por facultad", "Carreras de Ingeniería"] },
+  { tag: "programas_facultad", keys: ["facultad", "ingenieria", "juridicas", "salud", "sociales", "educacion", "facultad de"], handler: replyProgramasPorFacultad, suggestions: ["Programas", "Documentos"] },
+  { tag: "documentos", keys: ["documento", "documentos", "papeles", "consign", "entregar"], handler: replyDocumentos, suggestions: ["Requisitos", "Contacto"] },
+  // requisitos -> devuelve los DOCUMENTOS (tal como pediste)
+  { tag: "requisitos", keys: ["requisit", "requisitos"], handler: replyDocumentos, suggestions: ["Documentos", "Contacto"] },
+  { tag: "pagos", keys: ["pago", "pagos", "transfer", "deposit", "zelle", "banco", "cuenta"], handler: replyPagos, suggestions: ["Métodos de pago", "Cuentas bancarias"] },
+  { tag: "costos", keys: ["costo", "costos", "precio", "matrícula", "matricula", "valor"], handler: replyCostos, suggestions: ["Contactos para costos", "Pagos"] },
+  { tag: "contacto", keys: ["contacto", "correo", "telefono", "teléfono", "whatsapp", "info@", "admision"], handler: replyContacto, suggestions: ["Teléfonos", "Correos"] },
+  { tag: "ayuda", keys: ["/menu", "ayuda", "opciones", "que puedes hacer"], handler: showMenu, suggestions: ["Inscripciones","Programas","Documentos"] }
 ];
 
-const STATE = { pending: null, selectedProgram: null };
-
 /***********************
- * 3) NLP utilitario
+ * 3) Utilidades NLP simples
  ***********************/
-/**
- * normalize: convierte a minúsculas, quita diacríticos y caracteres no alfanuméricos,
- * y compacta espacios. Protegido contra undefined.
- */
-const normalize = (s) => String(s || '')
-  .toLowerCase()
-  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')   // quita acentos de forma compatible
-  .replace(/[^a-z0-9ñ\s]/gi, ' ')
-  .replace(/\s+/g, ' ')
-  .trim();
+const normalize = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ\s]/g,' ').replace(/\s+/g,' ').trim();
 
-/** Levenshtein - distancia */
-function lev(a, b) {
-  const m = a.length, n = b.length;
-  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-  for (let i = 0; i <= m; i++) dp[i][0] = i;
-  for (let j = 0; j <= n; j++) dp[0][j] = j;
-  for (let i = 1; i <= m; i++) {
-    for (let j = 1; j <= n; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-    }
-  }
-  return dp[m][n];
-}
-
-/** Similaridad 0..1 */
-const similarity = (a, b) => {
-  if (!a || !b) return 0;
-  a = normalize(a); b = normalize(b);
-  const d = lev(a, b);
-  const max = Math.max(a.length, b.length) || 1;
-  return 1 - d / max;
-};
-
-function detectIntent(text) {
-  const ntext = normalize(text);
-  let best = { tag: null, score: 0 };
-  for (const intent of INTENTS) {
-    let score = 0;
-    for (const k of intent.keys) {
-      const nk = normalize(k);
-      if (nk && ntext.includes(nk)) score = Math.max(score, 0.95); // coincidencia fuerte
-      else score = Math.max(score, similarity(ntext, nk));
-    }
-    if (score > best.score) best = { tag: intent.tag, score };
-  }
-  return best.score >= 0.45 ? best.tag : null;
-}
-
-/** Encuentra programa por nombre aproximado */
-function matchPrograma(text) {
+function detectIntent(text){
   const n = normalize(text);
-  let best = { prog: null, score: 0 };
-  for (const p of DATA.programas) {
-    const normName = normalize(p.nombre);
-    const sWhole = similarity(n, normName);
-    const sParts = Math.max(...normName.split(' ').map(w => similarity(n, w)), 0);
-    const s = Math.max(sWhole, sParts);
-    if (s > best.score) best = { prog: p, score: s };
-  }
-  return best.score >= 0.5 ? best.prog : null;
-}
-
-/** Encuentra facultad por nombre aproximado */
-function matchFacultad(text) {
-  const n = normalize(text);
-  let best = { fac: null, score: 0 };
-  for (const f of DATA.facultades) {
-    const s = similarity(n, f.nombre);
-    if (s > best.score) best = { fac: f, score: s };
-  }
-  return best.score >= 0.5 ? best.fac : null;
-}
-
-/***********************
- * 4) Respuestas
- ***********************/
-function replyFechas() {
-    const p = DATA.periodos.principal;
-    const e = DATA.periodos.extraordinario;
-    return `📅 Periodo principal: ${p.apertura} → ${p.cierre}.\n🗓️ Extraordinario: ${e.apertura} → ${e.cierre}.`;
-}
-
-function replyProgramas() {
-    const total = DATA.facultades.reduce((acc, f) => acc + f.programas.length, 0);
-    const resumen = DATA.facultades.map(f => `• ${f.nombre} (${f.programas.length})`).join("\n");
-    return `🎓 Programas de pregrado (${total}):\n${resumen}\n\nPuedes pedir: "programas de ingeniería" o "programas por facultad".`;
-}
-
-function replyProgramasPorFacultad(userText) {
-    const fac = matchFacultad(userText) || null;
-    if (!fac) {
-        const lista = DATA.facultades.map(f => `• ${f.nombre}`).join("\n");
-        return `¿De qué facultad?\n${lista}`;
+  for(const intent of INTENTS){
+    for(const k of intent.keys){
+      if(!k) continue;
+      if(n.includes(normalize(k))) return intent.tag;
     }
-    const list = fac.programas.map(p => `• ${p}`).join("\n");
-    return `📚 ${fac.nombre}:\n${list}`;
+  }
+  return null;
 }
-
-function replyDocumentos() {
-    return `📋 Documentos necesarios para inscripción:\n${DATA.documentos.map(d => `• ${d}`).join("\n")}`;
-}
-
-function replyPagos() {
-    const p = DATA.pagos;
-    return `💳 Métodos de pago:\n${p.metodos.map(m => `• ${m}`).join("\n")}\n\n🏦 Cuentas bancarias:\n${p.cuentas.map(c => `• ${c}`).join("\n")}\n\nRazón Social: ${p.razon}\nRIF: ${p.rif}\nTeléfono: ${p.telefono}`;
-}
-
-function replyCostos() {
-    const c = DATA.contacto.costos;
-    return `💰 En la Universidad José Antonio Páez los **costos de inscripción se pagan por semestre** (16 semanas) y cambian en cada periodo.\n\n` +
-           `Si deseas consultar el costo actual puedes escribir a estos correos:\n` +
-           `• ${c.ingreso} → Información sobre ingreso a la universidad\n` +
-           `• ${c.pagos} → Registro de depósitos, transferencias o pagos\n` +
-           `• ${c.tramites} → Otras inquietudes sobre la universidad`;
-}
-
-function replyContacto() {
-    const c = DATA.contacto;
-    return `📞 Contactos de admisiones:\n` +
-           `• Teléfonos:\n   - ${c.telefonos.join("\n   - ")}\n` +
-           `• WhatsApp: ${c.whatsapp}\n` +
-           `• Correos:\n   - ${c.correos.join("\n   - ")}`;
-}
-
-function showMenu() {
-    return "Puedo ayudarte con: Fechas, Programas, Programas por facultad, Documentos, Pagos, Costos y Contacto.";
-}
-
 
 /***********************
- * 5) Motor de Respuesta
+ * 4) Handlers / Respuestas (generan HTML)
  ***********************/
-function generateReply(userText) {
-  // Priorizar slots pendientes
-  if (STATE.pending === 'requisitos') return slotRequisitos(userText);
-  if (STATE.pending === 'costo') return slotCostos(userText);
+function replyInscripciones(){
+  const i = DATA.inscripciones;
+  return `
+    <div>
+      <strong>📅 Fechas de Inscripción — Semestre ${i.semestre}</strong>
+      <p><strong>Estudiantes Nuevos</strong></p>
+      <ul>
+        <li><strong>Solicitud de ingreso directo:</strong> ${i.estudiantesNuevos.solicitudIngresoDirecto.inicio} al ${i.estudiantesNuevos.solicitudIngresoDirecto.fin}</li>
+        <li><strong>Inscripciones:</strong> ${i.estudiantesNuevos.inscripciones.inicio} al ${i.estudiantesNuevos.inscripciones.fin}</li>
+      </ul>
+      <p><strong>Estudiantes Regulares</strong></p>
+      <ul>
+        <li><strong>Inscripciones:</strong> ${i.estudiantesRegulares.inscripciones.inicio} al ${i.estudiantesRegulares.inscripciones.fin}</li>
+      </ul>
+      <p><strong>Inicio de clases:</strong> ${i.inicioClases}</p>
+    </div>
+  `;
+}
 
-  const tag = detectIntent(userText);
-  const intent = INTENTS.find(i => i.tag === tag);
+function replyProgramas(){
+  // genera HTML por facultad
+  const html = DATA.facultades.map(f => {
+    const items = f.programas.map(p => `<li>${p}</li>`).join('');
+    return `<div style="margin-bottom:8px"><strong>🔹 ${f.nombre}</strong><ul style="margin:6px 0 0 18px">${items}</ul></div>`;
+  }).join('');
+  return `<div><strong>🎓 Carreras de Pregrado</strong>${html}</div>`;
+}
 
-  if (!intent) {
-    // heurística: si mencionan directamente un programa, atender eso
-    const prog = matchPrograma(userText);
-    if (prog) {
-      STATE.selectedProgram = prog;
-      return `Anotado: ${prog.nombre}. ¿Quieres ver requisitos o costo?`;
+function replyProgramasPorFacultad(userText){
+  const fac = DATA.facultades.find(f => normalize(userText).includes(normalize(f.nombre)) || normalize(userText).includes(normalize(f.nombre.split(' ')[1] || '')));
+  if(!fac){
+    const list = DATA.facultades.map(f => `<li>${f.nombre}</li>`).join('');
+    return `<div><p>¿De qué facultad deseas ver los programas?</p><ul>${list}</ul></div>`;
+  }
+  const items = fac.programas.map(p => `<li>${p}</li>`).join('');
+  return `<div><strong>📚 ${fac.nombre}</strong><ul style="margin:6px 0 0 18px">${items}</ul></div>`;
+}
+
+function replyDocumentos(){
+  const items = DATA.documentos.map(d => `<li>${d}</li>`).join('');
+  return `
+    <div>
+      <strong>📝 Documentos necesarios para la inscripción</strong>
+      <ul style="margin:6px 0 0 18px">${items}</ul>
+      <p style="margin-top:8px"><em>📍 Entregar en: Oficina de Control de Estudios (Edif. 1, piso 1) en un sobre membretado (disponible en el centro de copiado).</em></p>
+    </div>
+  `;
+}
+
+function replyPagos(){
+  const p = DATA.pagos;
+  const metodos = p.metodos.map(m => `<li>${m}</li>`).join('');
+  const cuentas = p.cuentas.map(c => `<li>${c}</li>`).join('');
+  return `
+    <div>
+      <strong>💳 Métodos de Pago</strong>
+      <ul style="margin:6px 0 0 18px">${metodos}</ul>
+      <p style="margin-top:8px"><strong>🏦 Cuentas bancarias</strong></p>
+      <ul style="margin:6px 0 0 18px">${cuentas}</ul>
+      <p style="margin-top:8px"><strong>Razón social:</strong> ${p.razon} — <strong>RIF:</strong> ${p.rif}</p>
+    </div>
+  `;
+}
+
+function replyCostos(){
+  const c = DATA.contacto.costos;
+  return `
+    <div>
+      <strong>💰 Costos de inscripción</strong>
+      <p>Los costos de inscripción se pagan por semestre (16 semanas) y se actualizan cada periodo.</p>
+      <p>Para consultar el costo actual puedes escribir a:</p>
+      <ul style="margin:6px 0 0 18px">
+        <li><strong>${c.ingreso}</strong> — Información sobre ingreso</li>
+        <li><strong>${c.pagos}</strong> — Registro de depósitos / transferencias / pagos</li>
+        <li><strong>${c.tramites}</strong> — Otras inquietudes</li>
+      </ul>
+    </div>
+  `;
+}
+
+function replyContacto(){
+  const c = DATA.contacto;
+  const telefonos = c.telefonos.map(t => `<li>${t}</li>`).join('');
+  const correos = c.correos.map(e => `<li>${e}</li>`).join('');
+  return `
+    <div>
+      <strong>📞 Contactos UJAP</strong>
+      <p><strong>Teléfonos:</strong></p><ul style="margin:6px 0 0 18px">${telefonos}</ul>
+      <p style="margin-top:6px"><strong>WhatsApp:</strong> ${c.whatsapp}</p>
+      <p style="margin-top:6px"><strong>Correos:</strong></p><ul style="margin:6px 0 0 18px">${correos}</ul>
+    </div>
+  `;
+}
+
+function showMenu(){
+  return `
+    <div>
+      <strong>❓ ¿En qué puedo ayudarte?</strong>
+      <ul style="margin:6px 0 0 18px">
+        <li>Inscripciones</li>
+        <li>Carreras / Programas</li>
+        <li>Documentos / Requisitos</li>
+        <li>Métodos de Pago</li>
+        <li>Contactos</li>
+      </ul>
+    </div>
+  `;
+}
+
+/***********************
+ * 5) Motor de respuesta (intents)
+ ***********************/
+function generateReply(text){
+  const tag = detectIntent(text);
+  if(tag){
+    const intent = INTENTS.find(i=>i.tag===tag);
+    try {
+      return intent.handler(text);
+    } catch(err) {
+      console.error("Error en handler:", err);
+      return `<div>Ha ocurrido un error procesando la solicitud.</div>`;
     }
-    return "❓ Lo siento, no entendí tu pregunta. Escribe /menu para ver opciones.";
+  }
+  // heurística: si mencionan programa por nombre
+  const prog = DATA.facultades.flatMap(f=>f.programas).find(p => normalize(text).includes(normalize(p)));
+  if(prog){
+    return `<div><strong>✔️ ${prog}</strong><p>¿Deseas ver requisitos (documentos) o información de inscripción para este programa?</p></div>`;
   }
 
-  // Ejecuta handler
-  try {
-    return intent.handler(userText);
-  } catch (err) {
-    console.error("Error en handler:", err);
-    return "Ha ocurrido un error procesando la solicitud. Intenta de nuevo.";
-  }
+  return `<div>🤖 No entendí tu consulta. Pregunta por: Inscripciones, Carreras, Documentos, Pagos, Contactos o Costos.</div>`;
 }
 
 /***********************
- * 6) UI
+ * 6) UI - interacción
  ***********************/
-const $ = (q) => document.querySelector(q);
-const messagesEl = $('#messages');
-const panelEl = $('#panel');
+const launcher = document.getElementById('launcher');
+const panel = document.getElementById('panel');
+const messagesEl = document.getElementById('messages');
+const inputEl = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const clearBtn = document.getElementById('clearBtn');
 
-function addBubble(text, who = 'bot') {
-  if (!messagesEl) return;
+let greeted = false; // para saludar solo la primera vez que se abre
+
+// Mostrar / ocultar panel
+launcher && launcher.addEventListener('click', () => {
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open') && !greeted){
+    botSay(showMenu(), { chips: ["Inscripciones","Carreras","Documentos","Pagos","Contactos"] });
+    greeted = true;
+  }
+});
+
+// Enviar con botón o Enter
+sendBtn && sendBtn.addEventListener('click', () => handleSend());
+inputEl && inputEl.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ handleSend(); }});
+clearBtn && clearBtn.addEventListener('click', () => { messagesEl.innerHTML = ''; greeted = false; });
+
+// función para manejar envío
+function handleSend(){
+  const text = (inputEl.value || '').trim();
+  if(!text) return;
+  userSay(text);
+  inputEl.value = '';
+  botThinking(() => {
+    const html = generateReply(text);
+    botSay(html, { chips: suggestionsFor(text) });
+  });
+}
+
+// funciones de UI: userSay, botSay, botThinking, addChips, suggestionsFor
+function userSay(text){
   const div = document.createElement('div');
-  div.className = `bubble ${who}`;
-  div.textContent = '';
+  div.className = 'bubble user';
+  div.innerHTML = `<strong>Tú</strong><br>${escapeHtml(text)}`;
   messagesEl.appendChild(div);
-  let i = 0;
-  const speed = 12;
-  (function type() {
-    if (i < text.length) {
-      div.textContent += text[i++];
-      messagesEl.scrollTop = messagesEl.scrollHeight;
-      setTimeout(type, speed);
-    }
-  })();
+  messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
-function addChips(labels = []) {
-  if (!messagesEl) return;
+function botSay(html, opts = {}) {
+  const div = document.createElement('div');
+  div.className = 'bubble bot';
+  div.innerHTML = `<strong>UJAP Bot</strong><br>${html}`;
+  messagesEl.appendChild(div);
+  if(opts.chips) addChips(opts.chips);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function botThinking(cb){
+  const tdiv = document.createElement('div');
+  tdiv.className = 'bubble bot typing';
+  tdiv.innerHTML = `<span class="dot"></span><span class="dot"></span><span class="dot"></span>`;
+  messagesEl.appendChild(tdiv);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  setTimeout(()=>{ tdiv.remove(); cb(); }, 600 + Math.random()*600);
+}
+
+function addChips(labels = []){
+  // eliminar chips anteriores
+  const existing = messagesEl.querySelector('.chips');
+  if(existing) existing.remove();
+
   const wrap = document.createElement('div');
   wrap.className = 'chips';
   labels.forEach(l => {
     const b = document.createElement('button');
     b.className = 'chip';
     b.textContent = l;
-    b.onclick = () => { send(l); };
+    b.addEventListener('click', () => {
+      // enviar la etiqueta como mensaje
+      userSay(l);
+      botThinking(() => {
+        const html = generateReply(l);
+        botSay(html, { chips: suggestionsFor(l) });
+      });
+    });
     wrap.appendChild(b);
   });
   messagesEl.appendChild(wrap);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
-function botThinking(cb) {
-  if (!messagesEl) return cb();
-  const div = document.createElement('div');
-  div.className = 'bubble bot';
-  const t = document.createElement('span');
-  t.className = 'typing';
-  t.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
-  div.appendChild(t);
-  messagesEl.appendChild(div);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
-  setTimeout(() => { div.remove(); cb(); }, 500 + Math.random() * 600);
-}
-
-function suggestionsFor(text) {
+function suggestionsFor(text){
   const tag = detectIntent(text);
-  const obj = INTENTS.find(i => i.tag === tag);
-  return obj ? obj.suggestions : ["Fechas","Programas","Programas por facultad","Requisitos","Costos","Contacto"];
-}
-
-function greet() {
-  addBubble("¡Hola! Soy tu asistente de inscripciones (demo). ¿En qué te puedo ayudar?");
-  addChips(["Programas","Programas por facultad","Fechas","Requisitos","Costos","Contacto"]);
-}
-
-function send(userText) {
-  if (!userText) return;
-  addBubble(userText, 'user');
-  botThinking(() => {
-    const reply = generateReply(userText);
-    addBubble(reply, 'bot');
-    addChips(suggestionsFor(userText));
-    console.log({ user: userText, state: { ...STATE }, reply });
-  });
+  const item = INTENTS.find(i => i.tag === tag);
+  return item ? item.suggestions : ["Inscripciones","Carreras","Documentos","Pagos","Contactos"];
 }
 
 /***********************
- * 7) Eventos UI
+ * 7) util: escapeHtml (seguridad mínima)
  ***********************/
-document.addEventListener('DOMContentLoaded', () => {
-  // Manejadores si los elementos existen
-  const sendBtn = $('#send');
-  const inputEl = $('#input');
-  const launcher = $('#launcher');
-  const clearBtn = $('#clearBtn');
+function escapeHtml(unsafe) {
+  return String(unsafe).replace(/[&<>"'`]/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;', '`':'&#096;'})[m]; });
+}
 
-  if (sendBtn && inputEl) {
-    sendBtn.onclick = () => { const v = inputEl.value.trim(); inputEl.value = ''; send(v); };
-    inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') { const v = e.target.value.trim(); e.target.value = ''; send(v); }});
-  }
+/***********************
+ * 8) Auto-open optional: si quieres abrir automáticamente,
+ * descomenta la siguiente línea (o déjalo cerrado como está).
+ ***********************/
+// window.addEventListener('load', () => { /* panel.classList.add('open'); botSay(showMenu(), { chips: ["Inscripciones","Carreras","Documentos","Pagos","Contactos"] }); greeted = true; */ });
 
-  if (launcher && panelEl) {
-    launcher.onclick = () => { panelEl.classList.toggle('open'); if (panelEl.classList.contains('open') && messagesEl.childElementCount === 0) greet(); };
-  }
-
-  if (clearBtn && messagesEl) {
-    clearBtn.onclick = () => { messagesEl.innerHTML = ''; STATE.pending = null; STATE.selectedProgram = null; greet(); };
-  }
-
-  // abrir demo por defecto
-  if (panelEl) {
-    panelEl.classList.add('open');
-    greet();
-  }
-});
+/***********************
+ * 9) Fin del archivo
+ ***********************/
